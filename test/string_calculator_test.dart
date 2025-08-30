@@ -24,5 +24,42 @@ void main() {
     test('handles newlines and commas', () {
       expect(calc.add('1\n2,3'), equals(6));
     });
+
+    test('custom delimiter with semicolon', () {
+      expect(calc.add('//;\n1;2'), equals(3));
+    });
+
+    test('custom delimiter with dash', () {
+      expect(calc.add('//-\n4-5-1'), equals(10));
+    });
+
+    test('custom delimiter with special character', () {
+      expect(calc.add('//*\n3*3*4'), equals(10));
+    });
+
+    test('custom delimiter with multiple digits', () {
+      expect(calc.add('//:\n10:20:30'), equals(60));
+    });
+
+    test('ignores custom delimiter if not at beginning', () {
+      expect(calc.add('1,2//;\n3'), equals(6));
+    });
+
+    test('custom delimiter with numbers and empty', () {
+      expect(calc.add('//,\n'), equals(0));
+    });
+
+    test('custom delimiter works with single value', () {
+      expect(calc.add('//x\n42'), equals(42));
+    });
+
+    test('custom delimiter should not break regular delimiter scenarios', () {
+      expect(calc.add('//;\n1;2,3'), equals(6));
+    });
+
+    test('does not use old delimiter when custom specified', () {
+      expect(calc.add('//;\n1,2;3'), equals(6));
+    });
+
   });
 }
