@@ -75,5 +75,18 @@ void main() {
       expect(calc.add('1000,1001,6'), equals(1006));
       expect(calc.add('1234,999,1'), equals(1000));
     });
+
+    test('multi-character delimiter with brackets', () {
+      expect(calc.add('//[***]\n1***2***3'), equals(6));
+    });
+
+    test('multi-character alphabetic delimiter', () {
+      expect(calc.add('//[abc]\n4abc3abc2'), equals(9));
+    });
+
+    test('multi-character delimiter with symbols', () {
+      expect(calc.add('//[%%]\n2%%3%%5'), equals(10));
+    });
+
   });
 }

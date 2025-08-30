@@ -275,10 +275,10 @@
       "name": "string_calculator_tdd",
       "rootUri": "../",
       "packageUri": "lib/",
-      "languageVersion": "2.10"
+      "languageVersion": "2.13"
     }
   ],
-  "generated": "2025-08-30T12:22:36.531708Z",
+  "generated": "2025-08-30T13:19:09.682988Z",
   "generator": "pub",
   "generatorVersion": "2.16.2"
 }

@@ -7,15 +7,23 @@ class StringCalculator {
     String delimitersPattern = r'[,\n]';
     String numberString = numbers;
 
-    // Check for custom delimiter at the start
+    // Check for custom delimiter and multi character delimiter support
     if (numbers.startsWith('//')) {
       final delimiterEnd = numbers.indexOf('\n');
       if (delimiterEnd != -1) {
-        final delimiter = numbers.substring(2, delimiterEnd);
-        // Escape special regex chars for safe splitting
-        final escapedDelimiter = RegExp.escape(delimiter);
-        delimitersPattern = '[$escapedDelimiter,\n]';
-        // The rest of the string after the newline is the number string
+        final delimiterDef = numbers.substring(2, delimiterEnd);
+
+        // Multi-character delimiter in square brackets
+        final bracketMatch = RegExp(r'^\[(.+)\]$').firstMatch(delimiterDef);
+        if (bracketMatch != null) {
+          final delimiter = bracketMatch.group(1)!; // Safe: matched
+          final escapedDelimiter = RegExp.escape(delimiter);
+          delimitersPattern = '($escapedDelimiter|,|\n)';
+        } else {
+          // Single character custom delimiter (legacy)
+          final escapedDelimiter = RegExp.escape(delimiterDef);
+          delimitersPattern = '[$escapedDelimiter,\n]';
+        }
         numberString = numbers.substring(delimiterEnd + 1);
       }
     }
