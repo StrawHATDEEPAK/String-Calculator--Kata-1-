@@ -13,17 +13,18 @@ class StringCalculator {
       if (delimiterEnd != -1) {
         final delimiterDef = numbers.substring(2, delimiterEnd);
 
-        // Multi-character delimiter in square brackets
-        final bracketMatch = RegExp(r'^\[(.+)\]$').firstMatch(delimiterDef);
-        if (bracketMatch != null) {
-          final delimiter = bracketMatch.group(1)!; // Safe: matched
-          final escapedDelimiter = RegExp.escape(delimiter);
-          delimitersPattern = '($escapedDelimiter|,|\n)';
+        // Case 1: Multiple delimiters in square brackets (e.g. //[***][%])
+        final bracketMatches = RegExp(r'\[(.+?)\]').allMatches(delimiterDef);
+        if (bracketMatches.isNotEmpty) {
+          final escapedDelimiters =
+              bracketMatches.map((m) => RegExp.escape(m.group(1)!)).toList();
+          delimitersPattern = '(${escapedDelimiters.join('|')}|,|\n)';
         } else {
-          // Single character custom delimiter (legacy)
+          // Case 2: Single char delimiter (legacy, e.g. //;\n)
           final escapedDelimiter = RegExp.escape(delimiterDef);
           delimitersPattern = '[$escapedDelimiter,\n]';
         }
+
         numberString = numbers.substring(delimiterEnd + 1);
       }
     }

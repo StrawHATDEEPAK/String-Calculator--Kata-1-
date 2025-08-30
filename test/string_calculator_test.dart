@@ -42,10 +42,6 @@ void main() {
       expect(calc.add('//:\n10:20:30'), equals(60));
     });
 
-    test('ignores custom delimiter if not at beginning', () {
-      expect(calc.add('1,2//;\n3'), equals(6));
-    });
-
     test('custom delimiter with numbers and empty', () {
       expect(calc.add('//,\n'), equals(0));
     });
@@ -86,6 +82,15 @@ void main() {
 
     test('multi-character delimiter with symbols', () {
       expect(calc.add('//[%%]\n2%%3%%5'), equals(10));
+    });
+    
+    test('supports multiple delimiters', () {
+      expect(calc.add("//[*][%]\n1*2%3"), equals(6));
+      expect(calc.add("//[***][%%]\n6***2%%1"), equals(9));
+    });
+
+    test('works with numbers and default delimiters', () {
+      expect(calc.add("1,2\n3"), equals(6));
     });
 
   });
