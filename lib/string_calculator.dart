@@ -24,6 +24,7 @@ class StringCalculator {
     final numbersList = parts
         .where((s) => s.trim().isNotEmpty)
         .map((s) => int.parse(s))
+        .where((n) => n <= 1000)
         .toList();
 
     // Check for negative numbers

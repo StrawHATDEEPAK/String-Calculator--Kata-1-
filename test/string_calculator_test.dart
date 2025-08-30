@@ -69,5 +69,11 @@ void main() {
             throwsA(isA<NegativesNotAllowedException>()));
       },
     );
+
+    test('numbers bigger than 1000 are ignored', () {
+      expect(calc.add('2,1001'), equals(2));
+      expect(calc.add('1000,1001,6'), equals(1006));
+      expect(calc.add('1234,999,1'), equals(1000));
+    });
   });
 }
