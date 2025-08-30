@@ -1,7 +1,9 @@
+import 'package:string_calculator_tdd/utils/negative_exception.dart';
+
 class StringCalculator {
   int add(String numbers) {
     if (numbers.isEmpty) return 0;
-    
+
     String delimitersPattern = r'[,\n]';
     String numberString = numbers;
 
@@ -19,10 +21,19 @@ class StringCalculator {
     }
 
     var parts = numberString.split(RegExp(delimitersPattern));
-    return parts
+    final numbersList = parts
         .where((s) => s.trim().isNotEmpty)
         .map((s) => int.parse(s))
-        .fold(0, (a, b) => a + b);
+        .toList();
 
+    // Check for negative numbers
+    final negatives = numbersList.where((n) => n < 0).toList();
+    if (negatives.isNotEmpty) {
+      final exception = NegativesNotAllowedException(negatives);
+      print(exception);
+      throw exception;
+    }
+
+    return numbersList.fold(0, (a, b) => a + b);
   }
 }
