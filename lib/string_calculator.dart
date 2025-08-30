@@ -1,7 +1,8 @@
 class StringCalculator {
   int add(String numbers) {
     if (numbers.isEmpty) return 0;
-
-    return int.parse(numbers);
+    
+    var parts = numbers.split(',');
+    return parts.map((s) => int.parse(s)).fold(0, (a, b) => a + b);
   }
 }

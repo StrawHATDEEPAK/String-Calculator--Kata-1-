@@ -13,5 +13,9 @@ void main() {
       expect(calc.add('1'), equals(1));
     });
 
+    test('two numbers comma separated', () {
+      expect(calc.add('1,5'), equals(6));
+    });
+
   });
 }
