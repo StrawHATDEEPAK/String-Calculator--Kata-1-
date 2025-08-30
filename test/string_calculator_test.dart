@@ -20,6 +20,9 @@ void main() {
     test('multiple numbers', () {
       expect(calc.add('1,2,3,4'), equals(10));
     });
-
+    
+    test('handles newlines and commas', () {
+      expect(calc.add('1\n2,3'), equals(6));
+    });
   });
 }
