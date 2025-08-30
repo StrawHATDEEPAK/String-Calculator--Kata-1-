@@ -9,5 +9,9 @@ void main() {
       expect(calc.add(''), 0);
     });
 
+    test('single number returns the number', () {
+      expect(calc.add('1'), equals(1));
+    });
+
   });
 }
